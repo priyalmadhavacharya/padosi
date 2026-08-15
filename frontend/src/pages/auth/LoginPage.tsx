@@ -12,14 +12,14 @@ import { AuthLayout } from "./AuthLayout";
 const DEMO_ACCOUNTS = [
   {
     role: "Customer",
-    email: "demo@localpulse.dev",
+    email: "demo@padosi.dev",
     password: "password123",
     icon: "person",
     note: "Regular neighbour account",
   },
   {
     role: "Admin",
-    email: "admin@localpulse.dev",
+    email: "admin@padosi.dev",
     password: "password123",
     icon: "admin_panel_settings",
     note: "Full admin console access",

@@ -24,26 +24,26 @@ async def add_variety_posts():
         now = datetime.now(timezone.utc)
         posts_data = [
             # More diverse traffic posts
-            ("arjun@localpulse.dev", "traffic", "School zone speed cameras active on Perry Cross Road. Fine is ₹2000 for overspeeding.", "Bandra West", False, 72, 3),
+            ("arjun@padosi.dev", "traffic", "School zone speed cameras active on Perry Cross Road. Fine is ₹2000 for overspeeding.", "Bandra West", False, 72, 3),
 
             # More safety posts
-            ("sarah@localpulse.dev", "safety", "Power cut in the entire Hill Road area. BEST says it'll be restored by 4 PM.", "Bandra West", True, 6, 8),
-            ("rohan@localpulse.dev", "safety", "Firecracker shop opened near the school. Keep children away from that area.", "Bandra West", False, 48, 4),
+            ("sarah@padosi.dev", "safety", "Power cut in the entire Hill Road area. BEST says it'll be restored by 4 PM.", "Bandra West", True, 6, 8),
+            ("rohan@padosi.dev", "safety", "Firecracker shop opened near the school. Keep children away from that area.", "Bandra West", False, 48, 4),
 
             # More utility posts
-            ("demo@localpulse.dev", "utility", "Gas agency delivery tomorrow 10 AM - 1 PM. Keep cylinders outside.", "Bandra West", False, 24, 6),
-            ("priya@localpulse.dev", "utility", "Tree trimming work on Linking Road tomorrow. Expect traffic diversions.", "Bandra West", False, 18, 2),
+            ("demo@padosi.dev", "utility", "Gas agency delivery tomorrow 10 AM - 1 PM. Keep cylinders outside.", "Bandra West", False, 24, 6),
+            ("priya@padosi.dev", "utility", "Tree trimming work on Linking Road tomorrow. Expect traffic diversions.", "Bandra West", False, 18, 2),
 
             # More civic posts
-            ("society@localpulse.dev", "civic", "Annual general meeting of Carter Road RWA next Sunday 10 AM. All members must attend.", "Bandra West", False, 168, 15),
-            ("society@localpulse.dev", "civic", "New recycling bins installed near the park. Please use them for plastic and paper.", "Bandra West", False, 96, 4),
+            ("society@padosi.dev", "civic", "Annual general meeting of Carter Road RWA next Sunday 10 AM. All members must attend.", "Bandra West", False, 168, 15),
+            ("society@padosi.dev", "civic", "New recycling bins installed near the park. Please use them for plastic and paper.", "Bandra West", False, 96, 4),
 
             # More event posts
-            ("demo@localpulse.dev", "event", "Morning walk group meets daily at 6:30 AM near Pali Hill park gate. All welcome!", "Bandra West", False, 240, 9),
-            ("rohan@localpulse.dev", "event", "Local band performing at Carter Road tonight 7 PM. Free entry for neighbors!", "Bandra West", False, 12, 18),
+            ("demo@padosi.dev", "event", "Morning walk group meets daily at 6:30 AM near Pali Hill park gate. All welcome!", "Bandra West", False, 240, 9),
+            ("rohan@padosi.dev", "event", "Local band performing at Carter Road tonight 7 PM. Free entry for neighbors!", "Bandra West", False, 12, 18),
 
             # More other posts
-            ("priya@localpulse.dev", "other", "Free puppies for adoption at the Carter Road shelter. 6 weeks old, vaccinated.", "Bandra West", False, 72, 7),
+            ("priya@padosi.dev", "other", "Free puppies for adoption at the Carter Road shelter. 6 weeks old, vaccinated.", "Bandra West", False, 72, 7),
         ]
 
         added = 0
@@ -76,9 +76,9 @@ async def add_variety_providers():
         users = {u.email: u for u in (await db.scalars(select(User))).all()}
 
         new_providers = [
-            ("sarah@localpulse.dev", "cook", "South Indian specialist — dosas, idlis, sambar", "₹100-200/meal", "Weekdays 11 AM-2 PM", 4, 19.0621, 72.8264),
-            ("arjun@localpulse.dev", "dog_walker", "Professional dog walker — trained with large breeds", "₹300/walk", "Daily 6-8 AM & 5-7 PM", 3, 19.0554, 72.8326),
-            ("rohan@localpulse.dev", "other", "Handyman services — furniture assembly, wall mounting, minor repairs", "₹150-300/hr", "Mon-Sat 9 AM-6 PM", 5, 19.0500, 72.8300),
+            ("sarah@padosi.dev", "cook", "South Indian specialist — dosas, idlis, sambar", "₹100-200/meal", "Weekdays 11 AM-2 PM", 4, 19.0621, 72.8264),
+            ("arjun@padosi.dev", "dog_walker", "Professional dog walker — trained with large breeds", "₹300/walk", "Daily 6-8 AM & 5-7 PM", 3, 19.0554, 72.8326),
+            ("rohan@padosi.dev", "other", "Handyman services — furniture assembly, wall mounting, minor repairs", "₹150-300/hr", "Mon-Sat 9 AM-6 PM", 5, 19.0500, 72.8300),
         ]
 
         added = 0
@@ -121,16 +121,16 @@ async def add_variety_requests():
         users = {u.email: u for u in (await db.scalars(select(User))).all()}
 
         requests_data = [
-            ("demo@localpulse.dev", "other", "Looking for a reliable plumber to fix bathroom tiles. Will pay hourly.", 19.0554, 72.8326, 72, [
-                ("rohan@localpulse.dev", "I'm a plumber! Can come tomorrow morning. ₹200/hr.")
+            ("demo@padosi.dev", "other", "Looking for a reliable plumber to fix bathroom tiles. Will pay hourly.", 19.0554, 72.8326, 72, [
+                ("rohan@padosi.dev", "I'm a plumber! Can come tomorrow morning. ₹200/hr.")
             ]),
-            ("arjun@localpulse.dev", "borrow_lend", "Need a car seat for a 2-year-old for a weekend trip. Will return Monday.", 19.0621, 72.8264, 48, []),
-            ("priya@localpulse.dev", "spare_item", "Selling unused gym equipment — dumbbells (5kg pair), yoga mat, resistance bands. ₹2000 total.", 19.0500, 72.8300, 168, [
-                ("demo@localpulse.dev", " interested in the yoga mat. Can I buy just that?")
+            ("arjun@padosi.dev", "borrow_lend", "Need a car seat for a 2-year-old for a weekend trip. Will return Monday.", 19.0621, 72.8264, 48, []),
+            ("priya@padosi.dev", "spare_item", "Selling unused gym equipment — dumbbells (5kg pair), yoga mat, resistance bands. ₹2000 total.", 19.0500, 72.8300, 168, [
+                ("demo@padosi.dev", " interested in the yoga mat. Can I buy just that?")
             ]),
-            ("sarah@localpulse.dev", "ride_share", "Need a ride to Navi Mumbai tomorrow afternoon. Will share fuel costs.", 19.0554, 72.8326, 24, []),
-            ("rohan@localpulse.dev", "borrow_lend", "Anyone have a sewing machine I can borrow for a day? Need to hem some curtains.", 19.0621, 72.8264, 48, [
-                ("priya@localpulse.dev", "I have a Singer machine! Happy to lend. DM me.")
+            ("sarah@padosi.dev", "ride_share", "Need a ride to Navi Mumbai tomorrow afternoon. Will share fuel costs.", 19.0554, 72.8326, 24, []),
+            ("rohan@padosi.dev", "borrow_lend", "Anyone have a sewing machine I can borrow for a day? Need to hem some curtains.", 19.0621, 72.8264, 48, [
+                ("priya@padosi.dev", "I have a Singer machine! Happy to lend. DM me.")
             ]),
         ]
 

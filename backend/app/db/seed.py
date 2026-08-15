@@ -143,10 +143,10 @@ INDIA_LOCALITIES = [
 ]
 
 DEMO_USERS = [
-    ("demo@localpulse.dev", "Demo Resident", "individual", "Bandra West", "9999000011"),
-    ("provider@localpulse.dev", "Ramesh Kumar", "business", "Bandra West", "9999000022"),
-    ("society@localpulse.dev", "Carter Road RWA", "community", "Bandra West", "9999000033"),
-    ("admin@localpulse.dev", "Padosi Admin", "admin", "Bandra West", "9999000099"),
+    ("demo@padosi.dev", "Demo Resident", "individual", "Bandra West", "9999000011"),
+    ("provider@padosi.dev", "Ramesh Kumar", "business", "Bandra West", "9999000022"),
+    ("society@padosi.dev", "Carter Road RWA", "community", "Bandra West", "9999000033"),
+    ("admin@padosi.dev", "Padosi Admin", "admin", "Bandra West", "9999000099"),
 ]
 
 # All demo accounts share this password (dev only).
@@ -154,36 +154,36 @@ DEMO_PASSWORD = "password123"
 
 
 DEMO_NEIGHBORS = [
-    ("priya@localpulse.dev", "Priya Nair", "9999000044"),
-    ("arjun@localpulse.dev", "Arjun K.", "9999000055"),
-    ("sarah@localpulse.dev", "Sarah M.", "9999000066"),
-    ("rohan@localpulse.dev", "Rohan D.", "9999000077"),
+    ("priya@padosi.dev", "Priya Nair", "9999000044"),
+    ("arjun@padosi.dev", "Arjun K.", "9999000055"),
+    ("sarah@padosi.dev", "Sarah M.", "9999000066"),
+    ("rohan@padosi.dev", "Rohan D.", "9999000077"),
 ]
 
 DEMO_PROVIDERS = [
     # (owner_email, category, tagline, price_range, availability, service_area_km, lat, lng)
-    ("provider@localpulse.dev", "cook", "Expert cook • North & South Indian", "₹150–₹250 / meal", "Weekdays 1–4 PM", 3, 19.0554, 72.8326),
-    ("arjun@localpulse.dev", "tutor", "Math & Science tutor • Grades 6–10", "₹400 / hr", "Evenings 5–8 PM", 5, 19.0621, 72.8264),
+    ("provider@padosi.dev", "cook", "Expert cook • North & South Indian", "₹150–₹250 / meal", "Weekdays 1–4 PM", 3, 19.0554, 72.8326),
+    ("arjun@padosi.dev", "tutor", "Math & Science tutor • Grades 6–10", "₹400 / hr", "Evenings 5–8 PM", 5, 19.0621, 72.8264),
 ]
 
 DEMO_REVIEWS = [
     # (provider_owner_email, reviewer_email, rating, text)
-    ("provider@localpulse.dev", "demo@localpulse.dev", 5, "Ramesh has cooked for our family for months — dal makhani is incredible and he's always on time."),
-    ("provider@localpulse.dev", "society@localpulse.dev", 5, "Reliable, hygienic, and flexible with timings. Several society members now use him."),
-    ("provider@localpulse.dev", "priya@localpulse.dev", 5, "Made a week's worth of meal prep look easy. Great portions and fair prices."),
-    ("provider@localpulse.dev", "sarah@localpulse.dev", 4, "Very good food and clean kitchen. Slightly late once, but always communicates."),
-    ("provider@localpulse.dev", "rohan@localpulse.dev", 5, "Best home cook in the area — highly recommend the south Indian thali."),
-    ("arjun@localpulse.dev", "priya@localpulse.dev", 5, "My son's math grades improved a lot. Patient and explains concepts clearly."),
-    ("arjun@localpulse.dev", "rohan@localpulse.dev", 4, "Good tutor, structured lessons. Works well with distracted teens."),
+    ("provider@padosi.dev", "demo@padosi.dev", 5, "Ramesh has cooked for our family for months — dal makhani is incredible and he's always on time."),
+    ("provider@padosi.dev", "society@padosi.dev", 5, "Reliable, hygienic, and flexible with timings. Several society members now use him."),
+    ("provider@padosi.dev", "priya@padosi.dev", 5, "Made a week's worth of meal prep look easy. Great portions and fair prices."),
+    ("provider@padosi.dev", "sarah@padosi.dev", 4, "Very good food and clean kitchen. Slightly late once, but always communicates."),
+    ("provider@padosi.dev", "rohan@padosi.dev", 5, "Best home cook in the area — highly recommend the south Indian thali."),
+    ("arjun@padosi.dev", "priya@padosi.dev", 5, "My son's math grades improved a lot. Patient and explains concepts clearly."),
+    ("arjun@padosi.dev", "rohan@padosi.dev", 4, "Good tutor, structured lessons. Works well with distracted teens."),
 ]
 
 
 DEMO_FEED_POSTS = [
     # (author_email, category, text, lat, lng, urgent, expires_in_hours, confirms)
-    ("demo@localpulse.dev", "utility", "Water supply disruption — emergency pipeline repair near Carter Road. Supply cut for ~4 hours, please store water.", 19.0554, 72.8326, True, 4, 12),
-    ("society@localpulse.dev", "civic", "Road resurfacing on Perry Cross Road tonight 11 PM – 5 AM. Expect diversions, avoid street parking.", 19.0621, 72.8264, False, 12, 6),
-    ("society@localpulse.dev", "traffic", "Heavy congestion near Hill Road junction after a minor accident — take the service road if you can.", 19.0500, 72.8300, True, 6, 9),
-    ("demo@localpulse.dev", "event", "Sunday morning community garden meetup at Pali Hill park, 7 AM. Bring gloves — seed bombs are ready!", 19.0621, 72.8264, False, 24, 4),
+    ("demo@padosi.dev", "utility", "Water supply disruption — emergency pipeline repair near Carter Road. Supply cut for ~4 hours, please store water.", 19.0554, 72.8326, True, 4, 12),
+    ("society@padosi.dev", "civic", "Road resurfacing on Perry Cross Road tonight 11 PM – 5 AM. Expect diversions, avoid street parking.", 19.0621, 72.8264, False, 12, 6),
+    ("society@padosi.dev", "traffic", "Heavy congestion near Hill Road junction after a minor accident — take the service road if you can.", 19.0500, 72.8300, True, 6, 9),
+    ("demo@padosi.dev", "event", "Sunday morning community garden meetup at Pali Hill park, 7 AM. Bring gloves — seed bombs are ready!", 19.0621, 72.8264, False, 24, 4),
 ]
 
 
@@ -269,9 +269,9 @@ async def seed_providers() -> None:
 
 DEMO_REQUESTS = [
     # (requester_email, type, text, lat, lng, needed_in_hours, replies)
-    ("rohan@localpulse.dev", "ride_share", "Anyone going to the airport at 5 AM? My ride cancelled last minute, flight at 7 AM, one carry-on. Happy to chip in for gas or buy coffee!", 19.0554, 72.8326, 5, [("sarah@localpulse.dev", "I work near there and have an early shift — could swing by at 5:15 if that works?")]),
-    ("demo@localpulse.dev", "borrow_lend", "Tall ladder needed for 1 hour — clearing leaves from the first-floor balcony drain before tonight's rain. 10ft+ if possible.", 19.0621, 72.8264, 6, [("arjun@localpulse.dev", "I have a 12ft ladder, happy to lend it. Ping me on the society group.")]),
-    ("sarah@localpulse.dev", "spare_item", "Extra ticket for Saturday's evening show at the community hall — a friend backed out. Free to a neighbor, first come first served.", 19.0554, 72.8326, 30, []),
+    ("rohan@padosi.dev", "ride_share", "Anyone going to the airport at 5 AM? My ride cancelled last minute, flight at 7 AM, one carry-on. Happy to chip in for gas or buy coffee!", 19.0554, 72.8326, 5, [("sarah@padosi.dev", "I work near there and have an early shift — could swing by at 5:15 if that works?")]),
+    ("demo@padosi.dev", "borrow_lend", "Tall ladder needed for 1 hour — clearing leaves from the first-floor balcony drain before tonight's rain. 10ft+ if possible.", 19.0621, 72.8264, 6, [("arjun@padosi.dev", "I have a 12ft ladder, happy to lend it. Ping me on the society group.")]),
+    ("sarah@padosi.dev", "spare_item", "Extra ticket for Saturday's evening show at the community hall — a friend backed out. Free to a neighbor, first come first served.", 19.0554, 72.8326, 30, []),
 ]
 
 
@@ -316,8 +316,8 @@ async def seed_messages() -> None:
         if (await db.scalar(select(Conversation.id).limit(1))) is not None:
             return
         users = {u.email: u for u in (await db.scalars(select(User))).all()}
-        demo = users.get("demo@localpulse.dev")
-        ramesh = users.get("provider@localpulse.dev")
+        demo = users.get("demo@padosi.dev")
+        ramesh = users.get("provider@padosi.dev")
         if demo is None or ramesh is None:
             return
 

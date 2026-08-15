@@ -107,14 +107,14 @@ Windows dev: `celery -A app.workers.celery_app:celery_app worker --pool=solo --l
 Docker, use any PostgreSQL 14+ with the `postgis` extension enabled:
 
 ```sql
-CREATE DATABASE localpulse;
+CREATE DATABASE padosi;
 CREATE EXTENSION IF NOT EXISTS postgis;   -- needs a superuser/owner role
 ```
 
 Then `backend/.env` (copy from `.env.example`):
 
 ```env
-DATABASE_URL=postgresql+asyncpg://user:pass@localhost:5432/localpulse
+DATABASE_URL=postgresql+asyncpg://user:pass@localhost:5432/padosi
 REDIS_URL=redis://localhost:6379/0
 JWT_SECRET=<generated>
 ```
@@ -136,8 +136,8 @@ npm install
 npm run dev                 # http://localhost:5173 (proxies /api and /ws to :8000)
 ```
 
-Demo accounts (password `password123`): `demo@localpulse.dev`,
-`provider@localpulse.dev`, `society@localpulse.dev`.
+Demo accounts (password `password123`): `demo@padosi.dev`,
+`provider@padosi.dev`, `society@padosi.dev`.
 
 ## 8. Deviations & decisions (flagged)
 

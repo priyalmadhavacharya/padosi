@@ -21,7 +21,7 @@ class Settings(BaseSettings):
 
     # Data layer
     DATABASE_URL: str = (
-        "postgresql+asyncpg://localpulse:localpulse@localhost:5432/localpulse"
+        "postgresql+asyncpg://padosi:padosi@localhost:5432/padosi"
     )
     REDIS_URL: str = "redis://localhost:6379/0"
 

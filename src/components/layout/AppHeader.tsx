@@ -32,7 +32,7 @@ export function AppHeader() {
         {/* Logo */}
         <Link to="/nearby" aria-label="Padosi home" className="flex items-center gap-2.5 shrink-0">
           <span className="material-symbols-outlined text-primary text-3xl">monitor_heart</span>
-          <span className="font-headline-lg font-bold text-xl">Local<span className="text-primary">Pulse</span></span>
+          <span className="font-headline-lg font-bold text-xl">Padosi</span>
         </Link>
 
         {/* Desktop nav */}

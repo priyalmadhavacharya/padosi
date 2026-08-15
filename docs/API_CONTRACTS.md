@@ -54,7 +54,7 @@ and expire after `PASSWORD_RESET_TTL_MINUTES`. Success bumps the token version
 Public — "forgot my email". Request: `{ "phone": "+9198..." }`
 → `200 RecoverEmailResponse`:
 ```json
-{ "found": true, "email": "demo@localpulse.dev", "name": "Demo Resident" }
+{ "found": true, "email": "demo@padosi.dev", "name": "Demo Resident" }
 ```
 Dev returns the full email; **production returns a masked form** (`d***@...`)
 so the endpoint can't be used to harvest addresses.

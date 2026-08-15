@@ -44,17 +44,17 @@ const sb = createClient(url, key, {
 const DEMO_PASSWORD = "password123";
 
 const DEMO_USERS = [
-  { email: "demo@localpulse.dev", full_name: "Demo Resident", role: "individual", phone: "9999000011" },
-  { email: "provider@localpulse.dev", full_name: "Ramesh Kumar", role: "business", phone: "9999000022" },
-  { email: "society@localpulse.dev", full_name: "Carter Road RWA", role: "community", phone: "9999000033" },
-  { email: "admin@localpulse.dev", full_name: "Padosi Admin", role: "admin", phone: "9999000099" },
+  { email: "demo@padosi.dev", full_name: "Demo Resident", role: "individual", phone: "9999000011" },
+  { email: "provider@padosi.dev", full_name: "Ramesh Kumar", role: "business", phone: "9999000022" },
+  { email: "society@padosi.dev", full_name: "Carter Road RWA", role: "community", phone: "9999000033" },
+  { email: "admin@padosi.dev", full_name: "Padosi Admin", role: "admin", phone: "9999000099" },
   // Requested default admin — admin@gmail.com / admin@1234 (dev only).
   { email: "admin@gmail.com", full_name: "Admin User", role: "admin", phone: "9999000001", password: "admin@1234" },
   // Extra neighbours so reviews/replies come from distinct people.
-  { email: "priya@localpulse.dev", full_name: "Priya Nair", role: "individual", phone: "9999000044" },
-  { email: "arjun@localpulse.dev", full_name: "Arjun K.", role: "individual", phone: "9999000055" },
-  { email: "sarah@localpulse.dev", full_name: "Sarah M.", role: "individual", phone: "9999000066" },
-  { email: "rohan@localpulse.dev", full_name: "Rohan D.", role: "individual", phone: "9999000077" },
+  { email: "priya@padosi.dev", full_name: "Priya Nair", role: "individual", phone: "9999000044" },
+  { email: "arjun@padosi.dev", full_name: "Arjun K.", role: "individual", phone: "9999000055" },
+  { email: "sarah@padosi.dev", full_name: "Sarah M.", role: "individual", phone: "9999000066" },
+  { email: "rohan@padosi.dev", full_name: "Rohan D.", role: "individual", phone: "9999000077" },
 ];
 
 const log = (msg) => console.log(`· ${msg}`);
@@ -111,10 +111,10 @@ async function main() {
       expires_at: h(hours), confirm_count: confirms, urgent,
     });
     await sb.from("feed_posts").insert([
-      mk("demo@localpulse.dev", "utility", "Water supply disruption — emergency pipeline repair near Carter Road. Supply cut for ~4 hours, please store water.", 19.0554, 72.8326, true, 4, 12),
-      mk("society@localpulse.dev", "civic", "Road resurfacing on Perry Cross Road tonight 11 PM – 5 AM. Expect diversions, avoid street parking.", 19.0621, 72.8264, false, 12, 6),
-      mk("society@localpulse.dev", "traffic", "Heavy congestion near Hill Road junction after a minor accident — take the service road if you can.", 19.05, 72.83, true, 6, 9),
-      mk("demo@localpulse.dev", "event", "Sunday morning community garden meetup at Pali Hill park, 7 AM. Bring gloves — seed bombs are ready!", 19.0621, 72.8264, false, 24, 4),
+      mk("demo@padosi.dev", "utility", "Water supply disruption — emergency pipeline repair near Carter Road. Supply cut for ~4 hours, please store water.", 19.0554, 72.8326, true, 4, 12),
+      mk("society@padosi.dev", "civic", "Road resurfacing on Perry Cross Road tonight 11 PM – 5 AM. Expect diversions, avoid street parking.", 19.0621, 72.8264, false, 12, 6),
+      mk("society@padosi.dev", "traffic", "Heavy congestion near Hill Road junction after a minor accident — take the service road if you can.", 19.05, 72.83, true, 6, 9),
+      mk("demo@padosi.dev", "event", "Sunday morning community garden meetup at Pali Hill park, 7 AM. Bring gloves — seed bombs are ready!", 19.0621, 72.8264, false, 24, 4),
     ]);
   }
 
@@ -123,24 +123,24 @@ async function main() {
   if (!providers || providers.length === 0) {
     log("Seeding providers + reviews…");
     const { data: cook } = await sb.from("provider_profiles").insert({
-      user_id: ids["provider@localpulse.dev"], category: "cook",
+      user_id: ids["provider@padosi.dev"], category: "cook",
       tagline: "Expert cook • North & South Indian", price_range: "₹150–₹250 / meal",
       availability: "Weekdays 1–4 PM", service_area_km: 3, lat: 19.0554, lng: 72.8326,
     }).select("id").single();
     const { data: tutor } = await sb.from("provider_profiles").insert({
-      user_id: ids["arjun@localpulse.dev"], category: "tutor",
+      user_id: ids["arjun@padosi.dev"], category: "tutor",
       tagline: "Math & Science tutor • Grades 6–10", price_range: "₹400 / hr",
       availability: "Evenings 5–8 PM", service_area_km: 5, lat: 19.0621, lng: 72.8264,
     }).select("id").single();
 
     const reviews = [
-      [cook.id, "demo@localpulse.dev", 5, "Ramesh has cooked for our family for months — dal makhani is incredible and he's always on time."],
-      [cook.id, "society@localpulse.dev", 5, "Reliable, hygienic, and flexible with timings. Several society members now use him."],
-      [cook.id, "priya@localpulse.dev", 5, "Made a week's worth of meal prep look easy. Great portions and fair prices."],
-      [cook.id, "sarah@localpulse.dev", 4, "Very good food and clean kitchen. Slightly late once, but always communicates."],
-      [cook.id, "rohan@localpulse.dev", 5, "Best home cook in the area — highly recommend the south Indian thali."],
-      [tutor.id, "priya@localpulse.dev", 5, "My son's math grades improved a lot. Patient and explains concepts clearly."],
-      [tutor.id, "rohan@localpulse.dev", 4, "Good tutor, structured lessons. Works well with distracted teens."],
+      [cook.id, "demo@padosi.dev", 5, "Ramesh has cooked for our family for months — dal makhani is incredible and he's always on time."],
+      [cook.id, "society@padosi.dev", 5, "Reliable, hygienic, and flexible with timings. Several society members now use him."],
+      [cook.id, "priya@padosi.dev", 5, "Made a week's worth of meal prep look easy. Great portions and fair prices."],
+      [cook.id, "sarah@padosi.dev", 4, "Very good food and clean kitchen. Slightly late once, but always communicates."],
+      [cook.id, "rohan@padosi.dev", 5, "Best home cook in the area — highly recommend the south Indian thali."],
+      [tutor.id, "priya@padosi.dev", 5, "My son's math grades improved a lot. Patient and explains concepts clearly."],
+      [tutor.id, "rohan@padosi.dev", 4, "Good tutor, structured lessons. Works well with distracted teens."],
     ];
     await sb.from("reviews").insert(reviews.map(([provider_id, email, rating, text]) => ({
       provider_id, reviewer_id: ids[email], rating, text,
@@ -154,24 +154,24 @@ async function main() {
     log("Seeding requests…");
     const now = new Date();
     const req1 = await sb.from("requests").insert({
-      user_id: ids["rohan@localpulse.dev"], type: "ride_share",
+      user_id: ids["rohan@padosi.dev"], type: "ride_share",
       text: "Anyone going to the airport at 5 AM? My ride cancelled last minute, flight at 7 AM, one carry-on. Happy to chip in for gas or buy coffee!",
       lat: 19.0554, lng: 72.8326, needed_by: new Date(now.getTime() + 5 * 3_600_000).toISOString(),
     }).select("id").single();
     const req2 = await sb.from("requests").insert({
-      user_id: ids["demo@localpulse.dev"], type: "borrow_lend",
+      user_id: ids["demo@padosi.dev"], type: "borrow_lend",
       text: "Tall ladder needed for 1 hour — clearing leaves from the first-floor balcony drain before tonight's rain. 10ft+ if possible.",
       lat: 19.0621, lng: 72.8264, needed_by: new Date(now.getTime() + 6 * 3_600_000).toISOString(),
     }).select("id").single();
     await sb.from("requests").insert({
-      user_id: ids["sarah@localpulse.dev"], type: "spare_item",
+      user_id: ids["sarah@padosi.dev"], type: "spare_item",
       text: "Extra ticket for Saturday's evening show at the community hall — a friend backed out. Free to a neighbor, first come first served.",
       lat: 19.0554, lng: 72.8326, needed_by: new Date(now.getTime() + 30 * 3_600_000).toISOString(),
     });
 
     await sb.from("request_replies").insert([
-      { request_id: req1.data.id, user_id: ids["sarah@localpulse.dev"], message: "I work near there and have an early shift — could swing by at 5:15 if that works?" },
-      { request_id: req2.data.id, user_id: ids["arjun@localpulse.dev"], message: "I have a 12ft ladder, happy to lend it. Ping me on the society group." },
+      { request_id: req1.data.id, user_id: ids["sarah@padosi.dev"], message: "I work near there and have an early shift — could swing by at 5:15 if that works?" },
+      { request_id: req2.data.id, user_id: ids["arjun@padosi.dev"], message: "I have a 12ft ladder, happy to lend it. Ping me on the society group." },
     ]);
   }
 
@@ -179,8 +179,8 @@ async function main() {
   const { data: conversations } = await sb.from("conversations").select("id").limit(1);
   if (!conversations || conversations.length === 0) {
     log("Seeding a DM thread + booking…");
-    const demo = ids["demo@localpulse.dev"];
-    const ramesh = ids["provider@localpulse.dev"];
+    const demo = ids["demo@padosi.dev"];
+    const ramesh = ids["provider@padosi.dev"];
     const { data: conv } = await sb
       .from("conversations")
       .insert({ user_a_id: demo, user_b_id: ramesh })

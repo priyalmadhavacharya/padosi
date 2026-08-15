@@ -92,10 +92,10 @@ All share the password `password123`:
 
 | Email | Role | Notes |
 |---|---|---|
-| `demo@localpulse.dev` | individual | regular neighbor |
-| `provider@localpulse.dev` | business | owner of the demo cook profile |
-| `society@localpulse.dev` | community | posts official society notices; can open `/admin` for the society dashboard |
-| `admin@localpulse.dev` | admin | platform admin console at `/admin` (users, moderation, analytics) |
+| `demo@padosi.dev` | individual | regular neighbor |
+| `provider@padosi.dev` | business | owner of the demo cook profile |
+| `society@padosi.dev` | community | posts official society notices; can open `/admin` for the society dashboard |
+| `admin@padosi.dev` | admin | platform admin console at `/admin` (users, moderation, analytics) |
 
 ## Documentation
 

@@ -55,31 +55,31 @@ async def add_feed_posts():
         now = datetime.now(timezone.utc)
         posts_data = [
             # Traffic
-            ("rohan@localpulse.dev", "traffic", "Auto strike near Bandra station today. Cabs available but surge pricing. Plan extra 15 mins.", "Bandra West", False, 6, 5),
-            ("priya@localpulse.dev", "traffic", "Accident near Western Express Highway — traffic backed up to Andheri. Use SV Road instead.", "Bandra East", False, 4, 3),
-            ("sarah@localpulse.dev", "traffic", "Metro construction blocking one lane on Linking Road. Expect delays during peak hours.", "Bandra West", False, 12, 2),
+            ("rohan@padosi.dev", "traffic", "Auto strike near Bandra station today. Cabs available but surge pricing. Plan extra 15 mins.", "Bandra West", False, 6, 5),
+            ("priya@padosi.dev", "traffic", "Accident near Western Express Highway — traffic backed up to Andheri. Use SV Road instead.", "Bandra East", False, 4, 3),
+            ("sarah@padosi.dev", "traffic", "Metro construction blocking one lane on Linking Road. Expect delays during peak hours.", "Bandra West", False, 12, 2),
 
             # Utility
-            ("demo@localpulse.dev", "utility", "Electricity maintenance scheduled tomorrow 10 AM - 2 PM in Pali Hill area. Keep devices charged.", "Bandra West", False, 18, 8),
-            ("arjun@localpulse.dev", "utility", "Water tanker coming to Carter Road at 6 AM tomorrow. Useful for those with low pressure.", "Bandra West", False, 24, 4),
-            ("society@localpulse.dev", "utility", "Broadband outage in Hill Road area — ISP says it'll be fixed by evening.", "Bandra West", False, 8, 6),
+            ("demo@padosi.dev", "utility", "Electricity maintenance scheduled tomorrow 10 AM - 2 PM in Pali Hill area. Keep devices charged.", "Bandra West", False, 18, 8),
+            ("arjun@padosi.dev", "utility", "Water tanker coming to Carter Road at 6 AM tomorrow. Useful for those with low pressure.", "Bandra West", False, 24, 4),
+            ("society@padosi.dev", "utility", "Broadband outage in Hill Road area — ISP says it'll be fixed by evening.", "Bandra West", False, 8, 6),
 
             # Safety
-            ("demo@localpulse.dev", "safety", "Stray dog pack spotted near Pali Hill park. Please keep children away and report any incidents.", "Bandra West", True, 12, 15),
-            ("rohan@localpulse.dev", "safety", "Suspicious person seen checking car doors on Perry Cross Road last night. Park in well-lit areas.", "Bandra West", True, 24, 10),
+            ("demo@padosi.dev", "safety", "Stray dog pack spotted near Pali Hill park. Please keep children away and report any incidents.", "Bandra West", True, 12, 15),
+            ("rohan@padosi.dev", "safety", "Suspicious person seen checking car doors on Perry Cross Road last night. Park in well-lit areas.", "Bandra West", True, 24, 10),
 
             # Civic
-            ("society@localpulse.dev", "civic", "Waste collection schedule changed — now every Tuesday and Friday. Keep bins out by 7 AM.", "Bandra West", False, 48, 7),
-            ("society@localpulse.dev", "civic", "Community garden meeting this Saturday at 8 AM. We're planning the monsoon planting schedule.", "Bandra West", False, 72, 5),
-            ("demo@localpulse.dev", "civic", "Free health checkup camp at Bandra Municipal School this Sunday 9 AM - 1 PM. BP, sugar, BMI.", "Bandra West", False, 96, 12),
+            ("society@padosi.dev", "civic", "Waste collection schedule changed — now every Tuesday and Friday. Keep bins out by 7 AM.", "Bandra West", False, 48, 7),
+            ("society@padosi.dev", "civic", "Community garden meeting this Saturday at 8 AM. We're planning the monsoon planting schedule.", "Bandra West", False, 72, 5),
+            ("demo@padosi.dev", "civic", "Free health checkup camp at Bandra Municipal School this Sunday 9 AM - 1 PM. BP, sugar, BMI.", "Bandra West", False, 96, 12),
 
             # Event
-            ("priya@localpulse.dev", "event", "Garba night organized by Carter Road RWA this Thursday 7 PM. All neighbors welcome!", "Bandra West", False, 48, 20),
-            ("sarah@localpulse.dev", "event", "Book exchange drive at Pali Hill community hall this Saturday. Bring books, take books!", "Bandra West", False, 72, 8),
-            ("arjun@localpulse.dev", "event", "Morning yoga sessions starting next week at Pali Hill park. 6 AM daily, all levels welcome.", "Bandra West", False, 168, 6),
+            ("priya@padosi.dev", "event", "Garba night organized by Carter Road RWA this Thursday 7 PM. All neighbors welcome!", "Bandra West", False, 48, 20),
+            ("sarah@padosi.dev", "event", "Book exchange drive at Pali Hill community hall this Saturday. Bring books, take books!", "Bandra West", False, 72, 8),
+            ("arjun@padosi.dev", "event", "Morning yoga sessions starting next week at Pali Hill park. 6 AM daily, all levels welcome.", "Bandra West", False, 168, 6),
 
             # Other
-            ("demo@localpulse.dev", "other", "Found a set of keys near Hill Road junction — silver keychain with a small elephant. DM me to claim.", "Bandra West", False, 24, 3),
+            ("demo@padosi.dev", "other", "Found a set of keys near Hill Road junction — silver keychain with a small elephant. DM me to claim.", "Bandra West", False, 24, 3),
         ]
 
         existing_count = (await db.scalar(select(FeedPost.id).limit(1))) is not None
@@ -121,11 +121,11 @@ async def add_providers():
         users = {u.email: u for u in (await db.scalars(select(User))).all()}
 
         new_providers = [
-            ("priya@localpulse.dev", "maid", "Deep cleaning & daily maid services", "₹300-500/session", "Mon-Sat 9 AM-1 PM", 5, 19.0554, 72.8326),
-            ("sarah@localpulse.dev", "electrician", "Certified electrician — wiring, repairs, installations", "₹200-400/hr", "24/7 available", 8, 19.0621, 72.8264),
-            ("rohan@localpulse.dev", "plumber", "Professional plumber — leaks, installations, drainage", "₹150-300/hr", "8 AM - 8 PM", 6, 19.0500, 72.8300),
-            ("demo@localpulse.dev", "tutor", "English & Hindi tutor for school students", "₹300/hr", "Weekends 10 AM-4 PM", 4, 19.0621, 72.8264),
-            ("society@localpulse.dev", "other", "Society maintenance help — carpentry, painting, minor repairs", "₹200-400/hr", "Mon-Sat 8 AM-6 PM", 3, 19.0554, 72.8326),
+            ("priya@padosi.dev", "maid", "Deep cleaning & daily maid services", "₹300-500/session", "Mon-Sat 9 AM-1 PM", 5, 19.0554, 72.8326),
+            ("sarah@padosi.dev", "electrician", "Certified electrician — wiring, repairs, installations", "₹200-400/hr", "24/7 available", 8, 19.0621, 72.8264),
+            ("rohan@padosi.dev", "plumber", "Professional plumber — leaks, installations, drainage", "₹150-300/hr", "8 AM - 8 PM", 6, 19.0500, 72.8300),
+            ("demo@padosi.dev", "tutor", "English & Hindi tutor for school students", "₹300/hr", "Weekends 10 AM-4 PM", 4, 19.0621, 72.8264),
+            ("society@padosi.dev", "other", "Society maintenance help — carpentry, painting, minor repairs", "₹200-400/hr", "Mon-Sat 8 AM-6 PM", 3, 19.0554, 72.8326),
         ]
 
         added = 0
@@ -171,25 +171,25 @@ async def add_reviews():
 
         new_reviews = [
             # Reviews for new providers
-            ("provider@localpulse.dev", "arjun@localpulse.dev", 5, "Amazing cook! Tried the south Indian thali — restaurant quality at home."),
-            ("provider@localpulse.dev", "sarah@localpulse.dev", 4, "Good food, slightly salty for my taste but overall excellent."),
+            ("provider@padosi.dev", "arjun@padosi.dev", 5, "Amazing cook! Tried the south Indian thali — restaurant quality at home."),
+            ("provider@padosi.dev", "sarah@padosi.dev", 4, "Good food, slightly salty for my taste but overall excellent."),
 
-            ("priya@localpulse.dev", "demo@localpulse.dev", 5, "Priya does an amazing deep clean. My house sparkles every time!"),
-            ("priya@localpulse.dev", "rohan@localpulse.dev", 5, "Reliable and thorough. Been using her services for 3 months now."),
-            ("priya@localpulse.dev", "arjun@localpulse.dev", 4, "Very professional. Arrives on time and does a great job."),
+            ("priya@padosi.dev", "demo@padosi.dev", 5, "Priya does an amazing deep clean. My house sparkles every time!"),
+            ("priya@padosi.dev", "rohan@padosi.dev", 5, "Reliable and thorough. Been using her services for 3 months now."),
+            ("priya@padosi.dev", "arjun@padosi.dev", 4, "Very professional. Arrives on time and does a great job."),
 
-            ("sarah@localpulse.dev", "demo@localpulse.dev", 5, "Fixed my wiring issue in 30 minutes. Fair pricing too!"),
-            ("sarah@localpulse.dev", "rohan@localpulse.dev", 4, "Good work on the ceiling fan installation. Would recommend."),
+            ("sarah@padosi.dev", "demo@padosi.dev", 5, "Fixed my wiring issue in 30 minutes. Fair pricing too!"),
+            ("sarah@padosi.dev", "rohan@padosi.dev", 4, "Good work on the ceiling fan installation. Would recommend."),
 
-            ("rohan@localpulse.dev", "demo@localpulse.dev", 5, "Fixed a leaky pipe at 11 PM. Lifesaver!"),
-            ("rohan@localpulse.dev", "sarah@localpulse.dev", 4, "Professional and quick. Used for bathroom renovation."),
+            ("rohan@padosi.dev", "demo@padosi.dev", 5, "Fixed a leaky pipe at 11 PM. Lifesaver!"),
+            ("rohan@padosi.dev", "sarah@padosi.dev", 4, "Professional and quick. Used for bathroom renovation."),
 
-            ("demo@localpulse.dev", "priya@localpulse.dev", 5, "Great English tutor! My daughter's grades improved significantly."),
-            ("demo@localpulse.dev", "arjun@localpulse.dev", 4, "Patient teacher. Explains concepts very clearly."),
+            ("demo@padosi.dev", "priya@padosi.dev", 5, "Great English tutor! My daughter's grades improved significantly."),
+            ("demo@padosi.dev", "arjun@padosi.dev", 4, "Patient teacher. Explains concepts very clearly."),
 
             # More reviews for original cook
-            ("provider@localpulse.dev", "priya@localpulse.dev", 5, "The butter chicken was incredible. Best home delivery in Bandra!"),
-            ("provider@localpulse.dev", "arjun@localpulse.dev", 5, "Ramesh catered for my birthday party. Everyone loved the food!"),
+            ("provider@padosi.dev", "priya@padosi.dev", 5, "The butter chicken was incredible. Best home delivery in Bandra!"),
+            ("provider@padosi.dev", "arjun@padosi.dev", 5, "Ramesh catered for my birthday party. Everyone loved the food!"),
         ]
 
         # Get existing review pairs to avoid duplicates
@@ -230,26 +230,26 @@ async def add_requests():
         users = {u.email: u for u in (await db.scalars(select(User))).all()}
 
         requests_data = [
-            ("demo@localpulse.dev", "borrow_lend", "Need a pressure washer for cleaning the balcony. Will return same day.", 19.0554, 72.8326, 24, [
-                ("rohan@localpulse.dev", "I have a Karcher one. Lives on Hill Road. Can pick up anytime after 5 PM.")
+            ("demo@padosi.dev", "borrow_lend", "Need a pressure washer for cleaning the balcony. Will return same day.", 19.0554, 72.8326, 24, [
+                ("rohan@padosi.dev", "I have a Karcher one. Lives on Hill Road. Can pick up anytime after 5 PM.")
             ]),
-            ("priya@localpulse.dev", "ride_share", "Going to airport tomorrow 4 AM. Anyone need a ride from Bandra? Can fit 2 more.", 19.0621, 72.8264, 8, [
-                ("sarah@localpulse.dev", "I need to be at T2 by 5:30 AM. Can I join?")
+            ("priya@padosi.dev", "ride_share", "Going to airport tomorrow 4 AM. Anyone need a ride from Bandra? Can fit 2 more.", 19.0621, 72.8264, 8, [
+                ("sarah@padosi.dev", "I need to be at T2 by 5:30 AM. Can I join?")
             ]),
-            ("arjun@localpulse.dev", "spare_item", "Extra tickets for Coldplay concert next Saturday. Face value only.", 19.0500, 72.8300, 120, [
-                ("demo@localpulse.dev", " interested! DM me the details."),
-                ("priya@localpulse.dev", "How many tickets? Looking for 2.")
+            ("arjun@padosi.dev", "spare_item", "Extra tickets for Coldplay concert next Saturday. Face value only.", 19.0500, 72.8300, 120, [
+                ("demo@padosi.dev", " interested! DM me the details."),
+                ("priya@padosi.dev", "How many tickets? Looking for 2.")
             ]),
-            ("rohan@localpulse.dev", "borrow_lend", "Looking for a power drill for the weekend. Just need it for 2-3 hours.", 19.0621, 72.8264, 48, [
-                ("demo@localpulse.dev", "I have a Bosch drill. Happy to lend. Ping me.")
+            ("rohan@padosi.dev", "borrow_lend", "Looking for a power drill for the weekend. Just need it for 2-3 hours.", 19.0621, 72.8264, 48, [
+                ("demo@padosi.dev", "I have a Bosch drill. Happy to lend. Ping me.")
             ]),
-            ("sarah@localpulse.dev", "other", "Looking for a reliable home tutor for my son (Class 8 Math). Any recommendations?", 19.0554, 72.8326, 168, []),
-            ("arjun@localpulse.dev", "ride_share", "Anyone heading to Pune this weekend? Happy to share fuel costs.", 19.0621, 72.8264, 72, [
-                ("rohan@localpulse.dev", "I'm going Saturday morning. We can carpool!")
+            ("sarah@padosi.dev", "other", "Looking for a reliable home tutor for my son (Class 8 Math). Any recommendations?", 19.0554, 72.8326, 168, []),
+            ("arjun@padosi.dev", "ride_share", "Anyone heading to Pune this weekend? Happy to share fuel costs.", 19.0621, 72.8264, 72, [
+                ("rohan@padosi.dev", "I'm going Saturday morning. We can carpool!")
             ]),
-            ("demo@localpulse.dev", "spare_item", "Selling my old iPhone 13 — works perfectly, just upgraded. ₹35,000.", 19.0554, 72.8326, 168, []),
-            ("priya@localpulse.dev", "borrow_lend", "Need a ladder to clean AC filters on the 2nd floor. 8ft should do.", 19.0500, 72.8300, 6, [
-                ("arjun@localpulse.dev", "I have a telescoping ladder. Can bring it over tomorrow morning.")
+            ("demo@padosi.dev", "spare_item", "Selling my old iPhone 13 — works perfectly, just upgraded. ₹35,000.", 19.0554, 72.8326, 168, []),
+            ("priya@padosi.dev", "borrow_lend", "Need a ladder to clean AC filters on the 2nd floor. 8ft should do.", 19.0500, 72.8300, 6, [
+                ("arjun@padosi.dev", "I have a telescoping ladder. Can bring it over tomorrow morning.")
             ]),
         ]
 
@@ -293,23 +293,23 @@ async def add_messages():
         users = {u.email: u for u in (await db.scalars(select(User))).all()}
 
         conversations_data = [
-            ("demo@localpulse.dev", "arjun@localpulse.dev", [
-                ("demo@localpulse.dev", "Hey Arjun! I saw your tutor listing. Do you teach Class 10 science?"),
-                ("arjun@localpulse.dev", "Yes! I cover Physics, Chemistry, and Biology. When do you want to start?"),
-                ("demo@localpulse.dev", "Next week would be great. How about Tuesdays and Thursdays?"),
-                ("arjun@localpulse.dev", "Perfect! I'm free 5-7 PM on those days. Let's start with a trial session."),
+            ("demo@padosi.dev", "arjun@padosi.dev", [
+                ("demo@padosi.dev", "Hey Arjun! I saw your tutor listing. Do you teach Class 10 science?"),
+                ("arjun@padosi.dev", "Yes! I cover Physics, Chemistry, and Biology. When do you want to start?"),
+                ("demo@padosi.dev", "Next week would be great. How about Tuesdays and Thursdays?"),
+                ("arjun@padosi.dev", "Perfect! I'm free 5-7 PM on those days. Let's start with a trial session."),
             ]),
-            ("demo@localpulse.dev", "priya@localpulse.dev", [
-                ("demo@localpulse.dev", "Hi Priya! Do you do deep cleaning for 2BHK apartments?"),
-                ("priya@localpulse.dev", "Yes! I charge ₹800 for a standard 2BHK. Includes kitchen and bathrooms."),
-                ("demo@localpulse.dev", "Sounds good. Can you come this Saturday morning?"),
-                ("priya@localpulse.dev", "Saturday 9 AM works! I'll bring all supplies. See you then!"),
+            ("demo@padosi.dev", "priya@padosi.dev", [
+                ("demo@padosi.dev", "Hi Priya! Do you do deep cleaning for 2BHK apartments?"),
+                ("priya@padosi.dev", "Yes! I charge ₹800 for a standard 2BHK. Includes kitchen and bathrooms."),
+                ("demo@padosi.dev", "Sounds good. Can you come this Saturday morning?"),
+                ("priya@padosi.dev", "Saturday 9 AM works! I'll bring all supplies. See you then!"),
             ]),
-            ("demo@localpulse.dev", "sarah@localpulse.dev", [
-                ("demo@localpulse.dev", "Sarah, I have a ceiling fan that's making noise. Can you check it?"),
-                ("sarah@localpulse.dev", "Of course! It's usually the bearings. I can come tomorrow evening."),
-                ("demo@localpulse.dev", "Perfect. What's your charge?"),
-                ("sarah@localpulse.dev", "₹200 for inspection, ₹400 if bearings need replacing. I'll confirm after checking."),
+            ("demo@padosi.dev", "sarah@padosi.dev", [
+                ("demo@padosi.dev", "Sarah, I have a ceiling fan that's making noise. Can you check it?"),
+                ("sarah@padosi.dev", "Of course! It's usually the bearings. I can come tomorrow evening."),
+                ("demo@padosi.dev", "Perfect. What's your charge?"),
+                ("sarah@padosi.dev", "₹200 for inspection, ₹400 if bearings need replacing. I'll confirm after checking."),
             ]),
         ]
 
@@ -355,8 +355,8 @@ async def add_messages():
             conv.last_message_at = now - timedelta(minutes=10)
 
         # Add booking requests
-        ramesh = users.get("provider@localpulse.dev")
-        demo = users.get("demo@localpulse.dev")
+        ramesh = users.get("provider@padosi.dev")
+        demo = users.get("demo@padosi.dev")
         if ramesh and demo:
             profile = await db.scalar(
                 select(ProviderProfile).where(ProviderProfile.user_id == ramesh.id)

@@ -55,7 +55,7 @@ def hash_reset_token(token: str) -> str:
 
 
 def mask_email(email: str) -> str:
-    """d***@localpulse.dev — reveal only the first character + domain."""
+    """d***@padosi.dev — reveal only the first character + domain."""
     local, _, domain = email.partition("@")
     if not domain:
         return "***"
