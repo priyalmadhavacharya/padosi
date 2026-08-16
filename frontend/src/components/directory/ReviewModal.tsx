@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Button } from "@/components/common/Button";
 import { Modal } from "@/components/common/Modal";
 import { Textarea } from "@/components/common/Form";
-import { ApiError } from "@/lib/api";
+import { ApiError } from "@/lib/errors";
 import { StarPicker } from "./Stars";
 
 interface ReviewModalProps {

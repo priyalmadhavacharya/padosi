@@ -2,6 +2,7 @@
 import { useCallback } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
+import { useAuth } from "@/hooks/useAuth";
 import type { AdminUserUpdate, UserRole } from "@/types";
 import * as adminApi from "./adminApi";
 
@@ -41,19 +42,31 @@ export const useAdminReports = () =>
 export const useCommunityOverview = () =>
   useQuery({ queryKey: ["admin", "community"], queryFn: adminApi.fetchCommunityOverview });
 
-/** All moderation actions; every success refreshes the admin cache. */
+/**
+ * All moderation actions; every success refreshes the admin cache.
+ *
+ * Community (RWA) accounts moderate through `community_moderate_post`, which
+ * the database restricts to their locality radius. Platform admins use the
+ * admin RPCs. Both are server-authoritative — the UI role check below is only
+ * for routing, never for authorization.
+ */
 export function useAdminModeration() {
   const qc = useQueryClient();
+  const { user } = useAuth();
+  const isCommunity = user?.role === "community";
+
   const refresh = useCallback(() => {
     void qc.invalidateQueries({ queryKey: ["admin"] });
   }, [qc]);
 
   const resolvePost = useMutation({
-    mutationFn: (id: string) => adminApi.resolveAdminPost(id),
+    mutationFn: (id: string) =>
+      isCommunity ? adminApi.moderateCommunityPost(id, "resolve") : adminApi.resolveAdminPost(id),
     onSuccess: refresh,
   });
   const deletePost = useMutation({
-    mutationFn: (id: string) => adminApi.deleteAdminPost(id),
+    mutationFn: (id: string) =>
+      isCommunity ? adminApi.moderateCommunityPost(id, "delete") : adminApi.deleteAdminPost(id),
     onSuccess: refresh,
   });
   const deleteRequest = useMutation({

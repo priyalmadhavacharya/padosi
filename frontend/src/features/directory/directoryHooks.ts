@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   createProvider,
   createReview,
+  fetchMyProviderProfile,
   fetchProvider,
   fetchProviders,
   type DirectoryQueryParams,
@@ -21,6 +22,13 @@ export function useProviders(params: DirectoryQueryParams, enabled: boolean) {
     ],
     queryFn: () => fetchProviders(params),
     enabled,
+  });
+}
+
+export function useMyProviderProfile() {
+  return useQuery({
+    queryKey: ["my-provider-profile"],
+    queryFn: fetchMyProviderProfile,
   });
 }
 

@@ -1,0 +1,107 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Need It Now — Padosi</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Manrope:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<script>
+tailwind.config = { theme: { extend: {
+  colors: {
+    background:'#fcf9f4','surface-container-lowest':'#ffffff','surface-container-low':'#f6f3ee',
+    'surface-container':'#f0ede9','surface-container-high':'#ebe8e3',
+    'on-surface':'#1c1c19','on-surface-variant':'#424842',
+    outline:'#727971','outline-variant':'#c2c8bf',
+    primary:'#416448','on-primary':'#ffffff','primary-container':'#597d60','on-primary-container':'#f6fff3',
+    secondary:'#8b4e35','on-secondary':'#ffffff','secondary-container':'#fdae8f','on-secondary-container':'#783f28',
+    tertiary:'#5f5b56'
+  },
+  fontFamily:{display:['"Be Vietnam Pro"','sans-serif'],body:['Manrope','sans-serif']},
+  borderRadius:{xl2:'1.5rem'}
+}}}
+</script>
+<style>
+  body{font-family:'Manrope',sans-serif;background:#fcf9f4;color:#1c1c19}
+  h1,h2,h3,.font-display{font-family:'Be Vietnam Pro',sans-serif}
+  .material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24}
+</style>
+</head>
+<body class="antialiased">
+
+<header class="sticky top-0 z-50 bg-background/90 backdrop-blur border-b border-outline-variant/40">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 h-20 flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <span class="material-symbols-outlined text-primary text-3xl">monitor_heart</span>
+      <span class="font-display font-bold text-xl">Local<span class="text-primary">Pulse</span></span>
+    </div>
+    <nav class="hidden md:flex items-center gap-8 font-semibold text-sm">
+      <a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Nearby Right Now</a>
+      <a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Verified Help</a>
+      <a class="text-primary border-b-2 border-primary pb-1" href="#">Need It Now</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <button class="bg-primary text-on-primary text-sm font-semibold px-5 py-2.5 rounded-full hover:bg-primary-container transition-colors flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-lg">add</span> Post a request
+      </button>
+      <div class="w-10 h-10 rounded-full bg-secondary-container border border-outline-variant/40"></div>
+    </div>
+  </div>
+</header>
+
+<div class="max-w-7xl mx-auto px-6 lg:px-10 py-10">
+  <div class="flex items-center justify-between mb-8">
+    <div>
+      <h1 class="font-display font-bold text-3xl mb-2">Need It Now</h1>
+      <p class="text-on-surface-variant">Most replies come from walking distance away.</p>
+    </div>
+    <div class="flex gap-2">
+      <button class="bg-primary text-on-primary text-sm font-semibold px-4 py-2 rounded-full">All</button>
+      <button class="bg-white border border-outline-variant/60 text-sm font-medium px-4 py-2 rounded-full">Borrow/Lend</button>
+      <button class="bg-white border border-outline-variant/60 text-sm font-medium px-4 py-2 rounded-full">Ride Share</button>
+      <button class="bg-white border border-outline-variant/60 text-sm font-medium px-4 py-2 rounded-full">Spare Item</button>
+    </div>
+  </div>
+
+  <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <article class="bg-white rounded-xl2 border border-outline-variant/40 p-6 flex flex-col">
+      <span class="inline-flex w-fit items-center gap-1.5 bg-secondary-container/40 text-on-secondary-container text-xs font-bold px-3 py-1.5 rounded-full mb-4">
+        <span class="material-symbols-outlined text-sm">construction</span> Borrow/Lend
+      </span>
+      <h3 class="font-display font-bold text-lg mb-2">Tall Ladder needed for 1 hour</h3>
+      <p class="text-sm text-on-surface-variant leading-relaxed mb-5 flex-1">Need to clear leaves from my first-floor balcony drain before the rains hit tonight. Does anyone nearby have a 10ft+ ladder I could borrow briefly?</p>
+      <div class="flex items-center justify-between text-xs text-on-surface-variant mb-4 pt-4 border-t border-outline-variant/30">
+        <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">directions_walk</span> 350m away</span>
+        <span>5 hours ago</span>
+      </div>
+      <button class="w-full bg-surface-container-low border border-outline-variant text-sm font-semibold py-2.5 rounded-full hover:bg-surface-container transition-colors">I can lend it</button>
+    </article>
+
+    <article class="bg-white rounded-xl2 border border-outline-variant/40 p-6 flex flex-col">
+      <span class="inline-flex w-fit items-center gap-1.5 bg-primary/10 text-primary text-xs font-bold px-3 py-1.5 rounded-full mb-4">
+        <span class="material-symbols-outlined text-sm">directions_car</span> Ride Share
+      </span>
+      <h3 class="font-display font-bold text-lg mb-2">Anyone going to airport 5 AM?</h3>
+      <p class="text-sm text-on-surface-variant leading-relaxed mb-5 flex-1">My scheduled ride cancelled last minute. I have a flight at 7 AM and just one carry-on. Happy to chip in for gas or buy coffee!</p>
+      <div class="flex items-center justify-between text-xs text-on-surface-variant mb-4 pt-4 border-t border-outline-variant/30">
+        <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">directions_walk</span> 3 min walk</span>
+        <span>2 hours ago · 2 replies</span>
+      </div>
+      <button class="w-full bg-primary text-on-primary text-sm font-semibold py-2.5 rounded-full hover:bg-primary-container transition-colors">I can help</button>
+    </article>
+
+    <article class="bg-white rounded-xl2 border border-outline-variant/40 p-6 flex flex-col">
+      <span class="inline-flex w-fit items-center gap-1.5 bg-tertiary/10 text-tertiary text-xs font-bold px-3 py-1.5 rounded-full mb-4">
+        <span class="material-symbols-outlined text-sm">confirmation_number</span> Spare Item
+      </span>
+      <h3 class="font-display font-bold text-lg mb-2">Extra Coldplay ticket?</h3>
+      <p class="text-sm text-on-surface-variant leading-relaxed mb-5 flex-1">My friend can't make it to Saturday's show anymore. Looking to sell or trade at face value to someone nearby.</p>
+      <div class="flex items-center justify-between text-xs text-on-surface-variant mb-4 pt-4 border-t border-outline-variant/30">
+        <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">directions_walk</span> 800m away</span>
+        <span>1 day ago</span>
+      </div>
+      <button class="w-full bg-surface-container-low border border-outline-variant text-sm font-semibold py-2.5 rounded-full hover:bg-surface-container transition-colors">I'm interested</button>
+    </article>
+  </div>
+</div>
+</body></html>

@@ -13,10 +13,9 @@ const ITEMS = [
 
 export function BottomNav() {
   const { user } = useAuth();
-  const items =
-    user && (user.role === "admin" || user.role === "community")
-      ? [ITEMS[0], ITEMS[1], { to: "/admin", label: "Admin", icon: "admin_panel_settings" }, ITEMS[3], ITEMS[4]]
-      : ITEMS;
+  // The admin portal is platform-admin only; community accounts use their
+  // own customer-side dashboard.
+  const items = user?.role === "admin" ? [ITEMS[0], ITEMS[1], { to: "/admin", label: "Admin", icon: "admin_panel_settings" }, ITEMS[3], ITEMS[4]] : ITEMS;
 
   return (
     <nav

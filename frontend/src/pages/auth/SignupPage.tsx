@@ -2,20 +2,29 @@ import { useMemo, useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
 import { Button } from "@/components/common/Button";
-import { Field, Input, SearchInput } from "@/components/common/Form";
+import { Field, Input, SearchInput, Select } from "@/components/common/Form";
 import { PasswordInput } from "@/components/common/PasswordInput";
 import { LoadingState } from "@/components/common/Feedback";
 import { useLocalities } from "@/features/auth/authHooks";
-import { ApiError } from "@/lib/api";
+import { ApiError } from "@/lib/errors";
 import { cn } from "@/lib/cn";
+import { INDIAN_STATES } from "@/lib/indianStates";
 import { useAuth } from "@/hooks/useAuth";
+import { homePathForRole } from "@/lib/roles";
 import type { UserRole } from "@/types";
 import { AuthLayout } from "./AuthLayout";
 
+/**
+ * Public signup offers Individual, Business and Community. Admin is NOT
+ * offered — admins are provisioned separately (by an existing admin or the
+ * dev seed). The database enforces the same rule: the profiles INSERT policy
+ * and handle_new_user only accept these three roles, so self-selecting admin
+ * is blocked server-side no matter what the form sends.
+ */
 const ROLES: Array<{ value: UserRole; label: string; icon: string; blurb: string }> = [
   { value: "individual", label: "Individual", icon: "person", blurb: "Post updates, ask for help, borrow & lend" },
   { value: "business", label: "Business", icon: "storefront", blurb: "Cooks, tutors, plumbers — get discovered" },
-  { value: "community", label: "Community", icon: "groups", blurb: "RWA / society — post official notices" },
+  { value: "community", label: "Community", icon: "apartment", blurb: "Society / RWA — post official notices" },
 ];
 
 /** Quick city browse chips so newcomers aren't lost in a national list. */
@@ -44,21 +53,24 @@ export function SignupPage() {
   const [role, setRole] = useState<UserRole>("individual");
   const [localityQuery, setLocalityQuery] = useState("");
   const [cityFilter, setCityFilter] = useState<string | null>(null);
+  const [stateFilter, setStateFilter] = useState("");
   const [localityId, setLocalityId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [info, setInfo] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
-  const { data: localities, isLoading } = useLocalities(cityFilter ?? undefined, localityQuery);
+  const { data: localities, isLoading } = useLocalities(cityFilter ?? undefined, localityQuery, stateFilter || undefined);
 
   const filtered = useMemo(
-    () => (localityQuery || cityFilter ? (localities ?? []) : (localities ?? []).slice(0, 8)),
-    [localities, localityQuery, cityFilter],
+    () => (localityQuery || cityFilter || stateFilter ? (localities ?? []) : (localities ?? []).slice(0, 8)),
+    [localities, localityQuery, cityFilter, stateFilter],
   );
   const selectedLocality = (localities ?? []).find((l) => l.id === localityId);
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setError(null);
+    setInfo(null);
     if (!localityId) {
       setError("Pick the locality you live in — it anchors trust on this platform.");
       return;
@@ -69,7 +81,7 @@ export function SignupPage() {
     }
     setSubmitting(true);
     try {
-      await signup({
+      const user = await signup({
         full_name: fullName,
         email,
         password,
@@ -77,7 +89,22 @@ export function SignupPage() {
         role,
         locality_id: localityId,
       });
-      navigate("/nearby", { replace: true });
+      if (user) {
+        // Session granted immediately (email confirmation is off) — go to the
+        // experience for this account type.
+        navigate(homePathForRole(user.role), { replace: true });
+      } else {
+        // Email confirmation is enabled on this Supabase project: the account
+        // exists but can't sign in yet. Show the message, then land the user
+        // on the login page with a notice so they don't loop back to signup.
+        setInfo("Almost there! Check your inbox for a confirmation link, then sign in.");
+        setTimeout(() => {
+          navigate("/login", {
+            replace: true,
+            state: { notice: "Account created! Check your inbox for a confirmation link, then sign in." },
+          });
+        }, 1200);
+      }
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "Something went wrong. Try again.");
     } finally {
@@ -93,9 +120,14 @@ export function SignupPage() {
             {error}
           </p>
         )}
+        {info && (
+          <p role="status" className="text-label-md font-label-md text-primary bg-primary/10 rounded-xl px-5 py-3">
+            {info}
+          </p>
+        )}
 
         <Field label="I am a…">
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-2 gap-3">
             {ROLES.map((r) => (
               <button
                 type="button"
@@ -123,6 +155,9 @@ export function SignupPage() {
               </button>
             ))}
           </div>
+          <p className="text-label-sm font-label-sm text-on-surface-variant mt-2">
+            Community accounts post official society notices. Admin access is never available at signup.
+          </p>
         </Field>
 
         <Field label="Full name">
@@ -167,11 +202,12 @@ export function SignupPage() {
               type="button"
               onClick={() => {
                 setCityFilter(null);
+                setStateFilter("");
                 setLocalityQuery("");
               }}
               className={cn(
                 "px-3 py-1.5 rounded-full text-label-sm font-label-sm border transition-colors",
-                cityFilter === null
+                cityFilter === null && stateFilter === ""
                   ? "bg-primary text-on-primary border-primary"
                   : "bg-surface-container-lowest text-on-surface-variant border-outline-variant hover:bg-surface-container-low",
               )}
@@ -184,6 +220,7 @@ export function SignupPage() {
                 key={city}
                 onClick={() => {
                   setCityFilter(city);
+                  setStateFilter("");
                   setLocalityQuery("");
                 }}
                 className={cn(
@@ -197,6 +234,24 @@ export function SignupPage() {
               </button>
             ))}
           </div>
+
+          <Select
+            value={stateFilter}
+            onChange={(e) => {
+              setStateFilter(e.target.value);
+              setCityFilter(null);
+              setLocalityQuery("");
+              setLocalityId(null);
+            }}
+            aria-label="Select state"
+          >
+            <option value="">All India</option>
+            {INDIAN_STATES.map((state) => (
+              <option key={state} value={state}>
+                {state}
+              </option>
+            ))}
+          </Select>
 
           <SearchInput placeholder="Search your area…" value={localityQuery} onChange={(e) => setLocalityQuery(e.target.value)} aria-label="Search localities" />
           <div className="mt-3 max-h-44 overflow-y-auto rounded-xl border border-outline-variant divide-y divide-outline-variant/40">

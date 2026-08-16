@@ -18,7 +18,7 @@ export function AdminAccessDenied() {
 
   const switchAccount = () => {
     logout();
-    navigate("/login", { replace: true });
+    navigate("/admin", { replace: true });
   };
 
   return (
@@ -60,12 +60,6 @@ export function AdminAccessDenied() {
         </Button>
       </div>
 
-      <p className="mt-6 max-w-md text-label-sm font-label-sm text-outline">
-        <span className="material-symbols-outlined text-[16px] align-[-3px]">info</span>{" "}
-        Demo tip: sign in with <span className="text-on-surface-variant">admin@padosi.dev</span>{" "}
-        / <span className="text-on-surface-variant">password123</span> to explore the platform console,
-        or <span className="text-on-surface-variant">society@padosi.dev</span> for a society dashboard.
-      </p>
     </div>
   );
 }

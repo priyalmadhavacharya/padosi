@@ -6,6 +6,7 @@ import { EmptyState, ErrorState, LoadingState } from "@/components/common/Feedba
 import {
   useConversation,
   useConversations,
+  useMessageSubscription,
   useSendMessage,
   useStartConversation,
 } from "@/features/messages/messagesHooks";
@@ -175,6 +176,9 @@ function Thread({ conversationId, otherName }: { conversationId: string; otherNa
   const bottomRef = useRef<HTMLDivElement>(null);
   const conv = useConversation(conversationId);
   const send = useSendMessage(conversationId);
+
+  // Incoming messages arrive instantly via Supabase Realtime.
+  useMessageSubscription(conversationId);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });

@@ -1,12 +1,15 @@
 import { useQuery } from "@tanstack/react-query";
 
-import { api } from "@/lib/api";
+import { toApiError } from "@/lib/errors";
+import { supabase } from "@/lib/supabase";
 import type { NotificationItem } from "@/types";
 
 const READ_KEY = "lp_notif_read_at";
 
 export async function fetchNotifications(): Promise<NotificationItem[]> {
-  return api<NotificationItem[]>("/users/me/notifications");
+  const { data, error } = await supabase.rpc("my_notifications");
+  if (error) throw toApiError(error);
+  return (data ?? []) as NotificationItem[];
 }
 
 export function getLastRead(): string {

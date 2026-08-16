@@ -1,4 +1,4 @@
-/** Shared API types — mirror the backend Pydantic schemas (docs/API_CONTRACTS.md). */
+/** Shared types for the Supabase data layer and UI. */
 
 export type UserRole = "individual" | "business" | "community" | "admin";
 
@@ -21,21 +21,6 @@ export interface User {
   role: UserRole;
   about: string | null;
   locality: Locality | null;
-  created_at: string;
-}
-
-export interface AuthResponse {
-  access_token: string;
-  token_type: "bearer";
-  user: User;
-  /** Identifies this login in the "recent sign-ins" audit list. */
-  session_id: string | null;
-}
-
-export interface LoginSession {
-  id: string;
-  ip: string | null;
-  user_agent: string | null;
   created_at: string;
 }
 

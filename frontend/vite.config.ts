@@ -13,17 +13,5 @@ export default defineConfig({
   },
   server: {
     port: 5173,
-    proxy: {
-      // REST API -> FastAPI (avoids CORS in dev)
-      "/api": {
-        target: "http://localhost:8000",
-        changeOrigin: true,
-      },
-      // WebSocket live feed -> FastAPI
-      "/ws": {
-        target: "ws://localhost:8000",
-        ws: true,
-      },
-    },
   },
 });

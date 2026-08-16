@@ -2,12 +2,13 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 
 import { Button } from "@/components/common/Button";
-import { Field, Input, SearchInput, Textarea } from "@/components/common/Form";
+import { Field, Input, SearchInput, Select, Textarea } from "@/components/common/Form";
 import { Modal } from "@/components/common/Modal";
 import { useLocalities } from "@/features/auth/authHooks";
 import { updateMe } from "@/features/auth/authApi";
 import { ApiError } from "@/lib/errors";
 import { cn } from "@/lib/cn";
+import { INDIAN_STATES } from "@/lib/indianStates";
 import { useAuth } from "@/hooks/useAuth";
 import type { Locality } from "@/types";
 
@@ -24,11 +25,16 @@ export function EditProfileModal({ open, onClose }: EditProfileModalProps) {
   const [about, setAbout] = useState(user?.about ?? "");
   const [localityQuery, setLocalityQuery] = useState(user?.locality?.name ?? "");
   const [localityId, setLocalityId] = useState<string | null>(user?.locality?.id ?? null);
+  const [stateFilter, setStateFilter] = useState(user?.locality?.state ?? "");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const { data: localities } = useLocalities(undefined, localityQuery && localityQuery !== user?.locality?.name ? localityQuery : undefined);
-  const list: Locality[] = localityQuery && localityQuery !== user?.locality?.name ? (localities ?? []) : (localities ?? []);
+  const { data: localities } = useLocalities(
+    undefined,
+    localityQuery && localityQuery !== user?.locality?.name ? localityQuery : undefined,
+    stateFilter || undefined,
+  );
+  const list: Locality[] = localities ?? [];
 
   const submit = async () => {
     setSubmitting(true);
@@ -71,6 +77,22 @@ export function EditProfileModal({ open, onClose }: EditProfileModalProps) {
           <Textarea rows={3} maxLength={500} value={about} onChange={(e) => setAbout(e.target.value)} placeholder="A little about you…" />
         </Field>
         <Field label="Locality">
+          <Select
+            value={stateFilter}
+            onChange={(e) => {
+              setStateFilter(e.target.value);
+              setLocalityQuery("");
+              setLocalityId(null);
+            }}
+            aria-label="Select state"
+          >
+            <option value="">All India</option>
+            {INDIAN_STATES.map((state) => (
+              <option key={state} value={state}>
+                {state}
+              </option>
+            ))}
+          </Select>
           <SearchInput placeholder="Search your area…" value={localityQuery} onChange={(e) => setLocalityQuery(e.target.value)} />
           <div className="mt-3 max-h-40 overflow-y-auto rounded-xl border border-outline-variant divide-y divide-outline-variant/40">
             {list.map((loc) => (

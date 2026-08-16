@@ -4,27 +4,12 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/common/Button";
 import { Field, Input } from "@/components/common/Form";
 import { PasswordInput } from "@/components/common/PasswordInput";
-import { ApiError } from "@/lib/api";
+import { ApiError } from "@/lib/errors";
+import { homePathForRole } from "@/lib/roles";
 import { useAuth } from "@/hooks/useAuth";
+import type { User } from "@/types";
 import { AuthLayout } from "./AuthLayout";
 
-/** Shared demo credentials shown on the login screen for easy access. */
-const DEMO_ACCOUNTS = [
-  {
-    role: "Customer",
-    email: "demo@padosi.dev",
-    password: "password123",
-    icon: "person",
-    note: "Regular neighbour account",
-  },
-  {
-    role: "Admin",
-    email: "admin@padosi.dev",
-    password: "password123",
-    icon: "admin_panel_settings",
-    note: "Full admin console access",
-  },
-];
 
 export function LoginPage() {
   const { login } = useAuth();
@@ -35,23 +20,32 @@ export function LoginPage() {
   const [remember, setRemember] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  // A notice carried over from signup ("check your email…").
+  const notice = (location.state as { notice?: string } | null)?.notice ?? null;
 
-  const redirectAfterLogin = () => {
+  const redirectAfterLogin = (user: User) => {
     const from = (location.state as { from?: string } | null)?.from;
-    navigate(from && from !== "/login" ? from : "/nearby", { replace: true });
+    // A guarded-page redirect wins for the normal customer flows; otherwise
+    // each account type lands on its own dashboard. Admins are never sent
+    // back to a customer page from here.
+    if (user.role === "admin") {
+      navigate("/admin/dashboard", { replace: true });
+      return;
+    }
+    if (from && from !== "/login") {
+      navigate(from, { replace: true });
+      return;
+    }
+    navigate(homePathForRole(user.role), { replace: true });
   };
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    await signIn(email, password);
-  };
-
-  const signIn = async (emailValue: string, passwordValue: string) => {
     setError(null);
     setSubmitting(true);
     try {
-      await login({ email: emailValue, password: passwordValue }, remember);
-      redirectAfterLogin();
+      const user = await login({ email, password }, remember);
+      redirectAfterLogin(user);
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "Something went wrong. Try again.");
     } finally {
@@ -59,16 +53,14 @@ export function LoginPage() {
     }
   };
 
-  /** One-click demo login: fills the form and signs in immediately. */
-  const quickLogin = (account: (typeof DEMO_ACCOUNTS)[number]) => {
-    setEmail(account.email);
-    setPassword(account.password);
-    void signIn(account.email, account.password);
-  };
-
   return (
     <AuthLayout subtitle="What's happening near you, right now.">
       <form onSubmit={onSubmit} className="space-y-6" noValidate>
+        {notice && (
+          <p role="status" className="text-label-md font-label-md text-primary bg-primary/10 rounded-xl px-5 py-3">
+            {notice}
+          </p>
+        )}
         {error && (
           <p role="alert" className="text-label-md font-label-md text-error bg-error-container/40 rounded-xl px-5 py-3">
             {error}
@@ -130,50 +122,6 @@ export function LoginPage() {
           </Link>
         </p>
       </form>
-
-      {/* Demo access — customer + admin credentials, one-click sign-in */}
-      <div className="mt-8 bg-surface-container-low rounded-2xl border border-outline-variant p-5 space-y-3">
-        <div className="flex items-center gap-2">
-          <span aria-hidden className="material-symbols-outlined text-primary text-[18px]" style={{ fontVariationSettings: "'FILL'1" }}>
-            key
-          </span>
-          <h2 className="text-label-md font-label-md text-on-background font-bold">Demo access</h2>
-          <span className="text-label-sm font-label-sm text-on-surface-variant">
-            (dev only)
-          </span>
-        </div>
-        {DEMO_ACCOUNTS.map((account) => (
-          <div
-            key={account.role}
-            className="flex items-center gap-3 bg-surface-container-lowest rounded-xl border border-outline-variant px-4 py-3"
-          >
-            <span className="w-9 h-9 rounded-full bg-primary-container/40 flex items-center justify-center text-primary shrink-0">
-              <span aria-hidden className="material-symbols-outlined text-[20px]">
-                {account.icon}
-              </span>
-            </span>
-            <div className="min-w-0 flex-1">
-              <p className="text-label-md font-label-md text-on-background">
-                {account.role} <span className="text-on-surface-variant font-normal">· {account.note}</span>
-              </p>
-              <p className="text-label-sm font-label-sm text-on-surface-variant truncate">
-                {account.email} · {account.password}
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => quickLogin(account)}
-              disabled={submitting}
-              className="shrink-0 inline-flex items-center gap-1.5 bg-primary text-on-primary px-3.5 py-2 rounded-full text-label-sm font-label-sm hover:bg-primary-container hover:text-on-primary-container transition-colors active:scale-95 disabled:opacity-50 disabled:pointer-events-none"
-            >
-              <span aria-hidden className="material-symbols-outlined text-[16px]">
-                login
-              </span>
-              Sign in
-            </button>
-          </div>
-        ))}
-      </div>
     </AuthLayout>
   );
 }

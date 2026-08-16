@@ -22,10 +22,9 @@ export function AppHeader() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
 
-  const items =
-    user && (user.role === "admin" || user.role === "community")
-      ? [...NAV_ITEMS, { to: "/admin", label: "Admin", icon: "admin_panel_settings" }]
-      : NAV_ITEMS;
+  // The admin portal is platform-admin only; community accounts use their
+  // own customer-side dashboard.
+  const items = user?.role === "admin" ? [...NAV_ITEMS, { to: "/admin", label: "Admin", icon: "admin_panel_settings" }] : NAV_ITEMS;
 
   return (
     <header className="safe-top sticky top-0 z-40 bg-background/90 backdrop-blur border-b border-outline-variant/40 header-blur">

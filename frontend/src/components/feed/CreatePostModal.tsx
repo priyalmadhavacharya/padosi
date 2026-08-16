@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { Button } from "@/components/common/Button";
 import { Modal } from "@/components/common/Modal";
 import { FEED_CATEGORIES } from "@/features/feed/feedConfig";
-import { ApiError } from "@/lib/api";
+import { ApiError } from "@/lib/errors";
 import { cn } from "@/lib/cn";
 import type { FeedCategory, RequestType } from "@/types";
 

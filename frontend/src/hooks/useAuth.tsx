@@ -1,18 +1,16 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { createContext, useContext, useEffect, useMemo, type ReactNode } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 
-import { apiLogout, login as loginCall, signup as signupCall, fetchMe } from "@/features/auth/authApi";
-import { ApiError, getToken, setToken } from "@/lib/api";
-import type { AuthResponse, LoginPayload, SignupPayload, User } from "@/types";
-
-const SESSION_KEY = "lp_session_id";
+import { fetchMe, login as loginCall, signup as signupCall } from "@/features/auth/authApi";
+import { setSessionPersistence, supabase } from "@/lib/supabase";
+import type { LoginPayload, SignupPayload, User } from "@/types";
 
 interface AuthContextValue {
   user: User | null;
-  /** True while the session is being rehydrated from the stored token. */
+  /** True while the session + profile are being restored from storage. */
   loading: boolean;
-  login: (payload: LoginPayload, remember?: boolean) => Promise<AuthResponse>;
-  signup: (payload: SignupPayload) => Promise<AuthResponse>;
+  login: (payload: LoginPayload, remember?: boolean) => Promise<User>;
+  signup: (payload: SignupPayload) => Promise<User | null>;
   logout: () => void;
 }
 
@@ -21,61 +19,95 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 export function AuthProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient();
 
-  // Rehydrate the session: if a token exists, load /users/me once.
+  // The auth user id from the persisted session (null = signed out).
+  const [sessionUserId, setSessionUserId] = useState<string | null>(null);
+  // True until the stored session has been read once.
+  const [sessionLoading, setSessionLoading] = useState(true);
+
+  // Restore the session on load and react to auth events.
+  useEffect(() => {
+    let mounted = true;
+
+    supabase.auth.getSession().then(({ data }) => {
+      if (!mounted) return;
+      setSessionUserId(data.session?.user.id ?? null);
+      setSessionLoading(false);
+    });
+
+    const { data: subscription } = supabase.auth.onAuthStateChange((event, session) => {
+      if (!mounted) return;
+      if (event === "SIGNED_IN" || event === "PASSWORD_RECOVERY" || event === "USER_UPDATED") {
+        setSessionUserId(session?.user.id ?? null);
+        setSessionLoading(false);
+        if (session) void queryClient.invalidateQueries({ queryKey: ["me"] });
+      } else if (event === "SIGNED_OUT") {
+        setSessionUserId(null);
+        setSessionLoading(false);
+        queryClient.setQueryData(["me"], null);
+      }
+    });
+
+    return () => {
+      mounted = false;
+      subscription.subscription.unsubscribe();
+    };
+  }, [queryClient]);
+
+  // Load the profile whenever a session exists (guarded by RLS: own row only).
   const meQuery = useQuery({
     queryKey: ["me"],
     queryFn: fetchMe,
-    enabled: getToken() !== null,
+    enabled: sessionUserId !== null,
     retry: false,
     staleTime: 60_000,
   });
 
-  // Only a 401 means the token is dead — clear it. Transient network errors
-  // (status 0) must NOT log the user out.
-  useEffect(() => {
-    const err = meQuery.error;
-    if (meQuery.isError && err instanceof ApiError && err.status === 401 && getToken() !== null) {
-      setToken(null);
-      queryClient.setQueryData(["me"], null);
-    }
-  }, [meQuery.isError, meQuery.error, queryClient]);
+  const login = useCallback(
+    async (payload: LoginPayload, remember = true): Promise<User> => {
+      setSessionPersistence(remember);
+      const user = await loginCall(payload, remember);
+      setSessionUserId(user.id);
+      setSessionLoading(false);
+      queryClient.setQueryData(["me"], user);
+      return user;
+    },
+    [queryClient],
+  );
 
-  const applyAuth = (data: AuthResponse, remember: boolean) => {
-    setToken(data.access_token, remember);
-    if (data.session_id) localStorage.setItem(SESSION_KEY, data.session_id);
-    queryClient.setQueryData(["me"], data.user);
-  };
+  const signup = useCallback(
+    async (payload: SignupPayload): Promise<User | null> => {
+      setSessionPersistence(true);
+      const user = await signupCall(payload);
+      if (user) {
+        setSessionUserId(user.id);
+        setSessionLoading(false);
+        queryClient.setQueryData(["me"], user);
+      }
+      return user;
+    },
+    [queryClient],
+  );
 
-  const loginMutation = useMutation({
-    mutationFn: ({ payload }: { payload: LoginPayload; remember: boolean }) => loginCall(payload),
-    onSuccess: (data, vars) => applyAuth(data, vars.remember),
-  });
-
-  const signupMutation = useMutation({
-    mutationFn: signupCall,
-    onSuccess: (data) => applyAuth(data, true),
-  });
+  const logout = useCallback(() => {
+    // Best-effort server-side revoke; local state is cleared regardless.
+    void supabase.auth.signOut().catch(() => {});
+    setSessionUserId(null);
+    setSessionLoading(false);
+    queryClient.setQueryData(["me"], null);
+    queryClient.clear();
+  }, [queryClient]);
 
   const value = useMemo<AuthContextValue>(
     () => ({
       user: (meQuery.data as User | null) ?? null,
-      loading: meQuery.isLoading,
-      login: (payload, remember = true) => loginMutation.mutateAsync({ payload, remember }),
-      signup: signupMutation.mutateAsync,
-      logout: () => {
-        // Secure logout: tell the server to invalidate the session (bumps the
-        // token version so every issued JWT dies), then clear local state.
-        // Best-effort — local cleanup happens even if the network call fails.
-        apiLogout().catch(() => {
-          /* token is cleared locally regardless */
-        });
-        setToken(null);
-        localStorage.removeItem(SESSION_KEY);
-        queryClient.setQueryData(["me"], null);
-        queryClient.clear();
-      },
+      // Signed out → wait only for the initial restore; signed in → wait for
+      // the profile too, so guarded routes never flash.
+      loading: sessionUserId === null ? sessionLoading : meQuery.isPending,
+      login,
+      signup,
+      logout,
     }),
-    [meQuery.data, meQuery.isLoading, loginMutation.mutateAsync, signupMutation.mutateAsync, queryClient],
+    [meQuery.data, meQuery.isPending, sessionUserId, sessionLoading, login, signup, logout],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
@@ -85,9 +117,4 @@ export function useAuth(): AuthContextValue {
   const ctx = useContext(AuthContext);
   if (!ctx) throw new Error("useAuth must be used inside <AuthProvider>");
   return ctx;
-}
-
-/** The session id of the current login (for the sessions audit list). */
-export function getSessionId(): string | null {
-  return localStorage.getItem(SESSION_KEY);
 }

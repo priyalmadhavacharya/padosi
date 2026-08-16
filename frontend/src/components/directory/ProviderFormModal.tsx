@@ -5,7 +5,7 @@ import { Field, Input, Select } from "@/components/common/Form";
 import { Modal } from "@/components/common/Modal";
 import { useCreateProvider } from "@/features/directory/directoryHooks";
 import { PROVIDER_CATEGORIES } from "@/features/directory/directoryConfig";
-import { ApiError } from "@/lib/api";
+import { ApiError } from "@/lib/errors";
 import type { GeoPoint } from "@/hooks/useGeolocation";
 import type { ProviderCategory } from "@/types";
 

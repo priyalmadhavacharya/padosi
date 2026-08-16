@@ -13,7 +13,7 @@ export type AdminSection = "overview" | "users" | "posts" | "requests" | "provid
 
 const SECTION_TITLES: Record<AdminSection, { title: string; blurb: string }> = {
   overview: {
-    title: "Overview",
+    title: "Dashboard",
     blurb: "Platform-wide numbers, people, and content — moderated in one place.",
   },
   users: { title: "Users", blurb: "Roles, verification status, and accounts across the platform." },

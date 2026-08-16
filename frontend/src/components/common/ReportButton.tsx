@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { ApiError } from "@/lib/api";
+import { ApiError } from "@/lib/errors";
 import { Button } from "./Button";
 import { Modal } from "./Modal";
 import { Select, Textarea } from "./Form";

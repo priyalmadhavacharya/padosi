@@ -8,7 +8,8 @@ import { useGeolocation } from "@/hooks/useGeolocation";
 import { useViewLocality } from "@/features/locality/localityStore";
 import { useAuth } from "@/hooks/useAuth";
 import { formatDistance } from "@/lib/geo";
-import { api } from "@/lib/api";
+import { toApiError } from "@/lib/errors";
+import { supabase } from "@/lib/supabase";
 
 interface MapMarkerItem {
   id: string;
@@ -74,13 +75,14 @@ export function MapPage() {
 
   const markersQuery = useQuery({
     queryKey: ["map-markers", center?.lat, center?.lng, radiusKm],
-    queryFn: () => {
-      const params = new URLSearchParams({
-        lat: String(center?.lat),
-        lng: String(center?.lng),
-        radius_km: String(radiusKm),
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc("map_markers", {
+        p_lat: center?.lat,
+        p_lng: center?.lng,
+        p_radius_km: radiusKm,
       });
-      return api<MapMarkerItem[]>(`/map/markers?${params.toString()}`);
+      if (error) throw toApiError(error);
+      return (data ?? []) as MapMarkerItem[];
     },
     enabled: !!center,
     placeholderData: keepPreviousData,
@@ -190,7 +192,7 @@ export function MapPage() {
       {status === "loading" && <LoadingState label="Drawing the map…" />}
       {status === "error" && (
         <ErrorState
-          message="Couldn't load map markers. Check the backend connection."
+          message="Couldn't load map markers. Check your connection and try again."
           onRetry={() => markersQuery.refetch()}
         />
       )}
